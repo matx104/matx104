@@ -94,14 +94,14 @@ At the end of each session, create **one** task in ClickUp list `110030000001758
 - **Title:** `<Claude Code|opencode> · <project> · <YYYY-MM-DD>`
 - **Tool** (`d14bfdad-4788-4e04-a8e3-cdea73789a03`): Claude Code or opencode — drop-down, so send the *option ID*: Claude Code = `b802f98c-fc34-4b2a-b89f-ac7922075350`, opencode = `7fcdbc3c-5f5d-42e8-a7ed-e768aeb4837e`
 - **Device** (`025ee7bc-f199-4422-b8d1-fa912b5319c3`): `"Laptop (<hostname>)"`
-- **Log path** (`a7aa1a21-93d7-43cb-86bd-59d3fe9c47b6`): full path to this session's log — Claude Code: `~/.claude/projects/<cwd-slug>/<session-id>.jsonl`; opencode: `~/.local/share/opencode/` + the session id
+- **Log path** (`a7aa1a21-93d7-43cb-86bd-59d3fe9c47b6`): full path to this session's log, **absolute and in exactly this form** (the daily sweep de-duplicates on it) — Claude Code: `/home/<user>/.claude/projects/<cwd-slug>/<session-id>.jsonl`; opencode: `/home/<user>/.local/share/opencode/opencode.db · session <session-id>`
 - **Purpose** (`fa9ad15e-99df-4aa9-978b-13b15b5d7fa8`): one line
 - **Score** (`5c5c8f43-5274-4a59-aff3-e0740ebf6229`): number 1-5 (5 goal met cleanly, 3 partial/rework, 1 failed) — ⭐ rating field, send an integer
 - **Description:** work done · repos/files touched · unfinished · errors
 
 Never write secrets, tokens or keys into ClickUp.
 
-**Cadence:** log each session within an hour of it ending, or in one daily sweep at 22:00 PKT.
+**Cadence:** log each session within an hour of it ending, or in one daily sweep at 22:00 PKT. The sweep is `~/PROJECTS/scripts/session-ledger/backfill.py --post` (idempotent: skips any session whose Log path is already in the ledger; scores it heuristically, so a session's own entry is preferred).
 
 **Credentials — reference only; never copy, print, or commit the value:**
 
